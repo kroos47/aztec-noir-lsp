@@ -1,45 +1,65 @@
 #!/usr/bin/env bash
-# noir-lsp: Finds nargo and runs `nargo lsp`
+# noir-lsp: finds a Noir compiler and runs `<binary> lsp`.
 #
-# Useful when nargo isn't in your editor's PATH but is installed
-# via aztec-up at ~/.aztec/current/bin/nargo
+# Optional. The extension already finds `nargo` and `aztec-nargo` on PATH by itself.
+# Use this wrapper only when Zed cannot see your shell PATH, for example when it is
+# started from the Dock with a PATH that misses ~/.aztec or ~/.nargo.
 #
 # Zed settings.json:
-#   "lsp": { "nargo": { "binary": { "path": "/path/to/noir-lsp.sh" } } }
+#   "lsp": { "nargo": { "binary": { "path": "/absolute/path/to/scripts/noir-lsp.sh" } } }
+#
+# Order (set NOIR_LSP_TOOLCHAIN=nargo to try standalone nargo first):
+#   1. ~/.aztec/current/bin/aztec-nargo   Aztec toolchain (aztec-up, v4 and later)
+#   2. ~/.aztec/bin/aztec-nargo           older aztec-up layout
+#   3. ~/.nargo/bin/nargo                 standalone Noir (noirup)
+#   4. aztec-nargo, then nargo, on PATH
 
 set -euo pipefail
 
-# Prevent shared library injection
+# Prevent shared library injection into the language server.
 unset LD_PRELOAD LD_LIBRARY_PATH DYLD_INSERT_LIBRARIES DYLD_LIBRARY_PATH 2>/dev/null || true
 
-readonly NARGO_AZTEC="${HOME}/.aztec/current/bin/nargo"
-readonly NARGO_STANDALONE="${HOME}/.nargo/bin/nargo"
+lsp_args=("$@")
+
+aztec_candidates=(
+    "${HOME}/.aztec/current/bin/aztec-nargo"
+    "${HOME}/.aztec/bin/aztec-nargo"
+)
+nargo_candidates=(
+    "${HOME}/.nargo/bin/nargo"
+)
 
 die() {
     printf '[noir-lsp] Error: %s\n' "$*" >&2
     exit 1
 }
 
-validate_bin() {
-    local bin="$1"
-    [[ -x "$bin" ]] && [[ -f "$bin" || -L "$bin" ]]
+try_exec() {
+    local bin
+    for bin in "$@"; do
+        if [[ -x "$bin" && ( -f "$bin" || -L "$bin" ) ]]; then
+            exec "$bin" lsp "${lsp_args[@]}"
+        fi
+    done
 }
 
-# Prefer aztec-installed nargo (version-matched to aztec toolchain)
-if validate_bin "$NARGO_AZTEC"; then
-    exec "$NARGO_AZTEC" lsp "$@"
+try_path() {
+    local name
+    for name in "$@"; do
+        if command -v "$name" >/dev/null 2>&1; then
+            exec "$name" lsp "${lsp_args[@]}"
+        fi
+    done
+}
+
+if [[ "${NOIR_LSP_TOOLCHAIN:-aztec-nargo}" == "nargo" ]]; then
+    try_exec "${nargo_candidates[@]}" "${aztec_candidates[@]}"
+    try_path nargo aztec-nargo
+else
+    try_exec "${aztec_candidates[@]}" "${nargo_candidates[@]}"
+    try_path aztec-nargo nargo
 fi
 
-# Standalone nargo via noirup
-if validate_bin "$NARGO_STANDALONE"; then
-    exec "$NARGO_STANDALONE" lsp "$@"
-fi
-
-# Fall back to PATH
-if command -v nargo >/dev/null 2>&1; then
-    exec nargo lsp "$@"
-fi
-
-die "nargo not found.
-  Install via aztec: bash -i <(curl -s https://install.aztec.network)
-  Or standalone: https://noir-lang.org/docs/getting_started/installation/"
+die "neither aztec-nargo nor nargo was found.
+  Aztec:      bash -i <(curl -sL https://install.aztec.network)
+  Plain Noir: curl -L https://raw.githubusercontent.com/noir-lang/noirup/main/install | bash && noirup"

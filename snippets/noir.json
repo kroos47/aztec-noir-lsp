@@ -1,6 +1,8 @@
 {
   "Function": {
-    "prefix": ["fn"],
+    "prefix": [
+      "fn"
+    ],
     "body": [
       "fn ${1:name}(${2:params}) ${3:-> ${4:ReturnType} }{",
       "    ${0}",
@@ -9,7 +11,10 @@
     "description": "Define a function"
   },
   "Public Function": {
-    "prefix": ["pubfn", "pfn"],
+    "prefix": [
+      "pubfn",
+      "pfn"
+    ],
     "body": [
       "pub fn ${1:name}(${2:params}) ${3:-> ${4:ReturnType} }{",
       "    ${0}",
@@ -18,87 +23,167 @@
     "description": "Define a public function"
   },
   "Main Function": {
-    "prefix": ["main"],
-    "body": ["fn main(${1:params}) {", "    ${0}", "}"],
+    "prefix": [
+      "main"
+    ],
+    "body": [
+      "fn main(${1:x}: ${2:Field}, ${3:y}: pub ${4:Field}) {",
+      "    ${0}",
+      "}"
+    ],
     "description": "Define the main entry point"
   },
   "Test Function": {
-    "prefix": ["test"],
-    "body": ["#[test]", "fn ${1:test_name}() {", "    ${0}", "}"],
+    "prefix": [
+      "test"
+    ],
+    "body": [
+      "#[test]",
+      "fn ${1:test_name}() {",
+      "    ${0}",
+      "}"
+    ],
     "description": "Define a test function"
   },
   "Struct": {
-    "prefix": ["struct"],
-    "body": ["struct ${1:Name} {", "    ${2:field}: ${3:Type},${0}", "}"],
+    "prefix": [
+      "struct"
+    ],
+    "body": [
+      "struct ${1:Name} {",
+      "    ${2:field}: ${3:Type},${0}",
+      "}"
+    ],
     "description": "Define a struct"
   },
   "Impl Block": {
-    "prefix": ["impl"],
-    "body": ["impl ${1:Type} {", "    ${0}", "}"],
+    "prefix": [
+      "impl"
+    ],
+    "body": [
+      "impl ${1:Type} {",
+      "    ${0}",
+      "}"
+    ],
     "description": "Define an impl block"
   },
   "Trait": {
-    "prefix": ["trait"],
-    "body": ["trait ${1:Name} {", "    ${0}", "}"],
+    "prefix": [
+      "trait"
+    ],
+    "body": [
+      "trait ${1:Name} {",
+      "    ${0}",
+      "}"
+    ],
     "description": "Define a trait"
   },
   "Let Binding": {
-    "prefix": ["let"],
-    "body": ["let ${1:name}${2:: ${3:Type}} = ${0};"],
+    "prefix": [
+      "let"
+    ],
+    "body": [
+      "let ${1:name}${2:: ${3:Type}} = ${0};"
+    ],
     "description": "Immutable variable binding"
   },
   "Let Mut Binding": {
-    "prefix": ["letm", "letmut"],
-    "body": ["let mut ${1:name}${2:: ${3:Type}} = ${0};"],
+    "prefix": [
+      "letm",
+      "letmut"
+    ],
+    "body": [
+      "let mut ${1:name}${2:: ${3:Type}} = ${0};"
+    ],
     "description": "Mutable variable binding"
   },
   "For Loop": {
-    "prefix": ["for"],
-    "body": ["for ${1:i} in ${2:0}..${3:n} {", "    ${0}", "}"],
+    "prefix": [
+      "for"
+    ],
+    "body": [
+      "for ${1:i} in ${2:0}..${3:n} {",
+      "    ${0}",
+      "}"
+    ],
     "description": "For loop with range"
   },
   "If": {
-    "prefix": ["if"],
-    "body": ["if ${1:condition} {", "    ${0}", "}"],
+    "prefix": [
+      "if"
+    ],
+    "body": [
+      "if ${1:condition} {",
+      "    ${0}",
+      "}"
+    ],
     "description": "If statement"
   },
   "If Else": {
-    "prefix": ["ife", "ifelse"],
-    "body": ["if ${1:condition} {", "    ${2}", "} else {", "    ${0}", "}"],
+    "prefix": [
+      "ife",
+      "ifelse"
+    ],
+    "body": [
+      "if ${1:condition} {",
+      "    ${2}",
+      "} else {",
+      "    ${0}",
+      "}"
+    ],
     "description": "If-else statement"
   },
   "Assert": {
-    "prefix": ["assert"],
-    "body": ["assert(${1:condition}${2:, \"${3:message}\"});${0}"],
+    "prefix": [
+      "assert"
+    ],
+    "body": [
+      "assert(${1:condition}${2:, \"${3:message}\"});${0}"
+    ],
     "description": "Assert statement"
   },
   "Assert Eq": {
-    "prefix": ["asserteq", "aeq"],
-    "body": ["assert(${1:left} == ${2:right}${3:, \"${4:message}\"});${0}"],
-    "description": "Assert equality"
+    "prefix": [
+      "asserteq",
+      "aeq"
+    ],
+    "body": [
+      "assert_eq(${1:left}, ${2:right}${3:, \"${4:message}\"});${0}"
+    ],
+    "description": "assert_eq(left, right)"
   },
   "Module": {
-    "prefix": ["mod"],
-    "body": ["mod ${1:name};${0}"],
+    "prefix": [
+      "mod"
+    ],
+    "body": [
+      "mod ${1:name};${0}"
+    ],
     "description": "Module declaration"
   },
   "Use Import": {
-    "prefix": ["use"],
-    "body": ["use ${1:path}::${2:item};${0}"],
+    "prefix": [
+      "use"
+    ],
+    "body": [
+      "use ${1:path}::${2:item};${0}"
+    ],
     "description": "Use import"
   },
-  "Constrain": {
-    "prefix": ["constrain"],
-    "body": ["constrain ${1:expression};${0}"],
-    "description": "Constrain statement"
-  },
   "Global": {
-    "prefix": ["global"],
-    "body": ["global ${1:NAME}: ${2:Type} = ${3:value};${0}"],
+    "prefix": [
+      "global"
+    ],
+    "body": [
+      "global ${1:NAME}: ${2:Type} = ${3:value};${0}"
+    ],
     "description": "Global constant"
   },
   "Unconstrained Function": {
-    "prefix": ["unconstrained", "ufn"],
+    "prefix": [
+      "unconstrained",
+      "ufn"
+    ],
     "body": [
       "unconstrained fn ${1:name}(${2:params}) -> ${3:ReturnType} {",
       "    ${0}",
@@ -107,7 +192,10 @@
     "description": "Unconstrained function (no circuit constraints)"
   },
   "Comptime Function": {
-    "prefix": ["comptime", "ctfn"],
+    "prefix": [
+      "comptime",
+      "ctfn"
+    ],
     "body": [
       "comptime fn ${1:name}(${2:params}) -> ${3:ReturnType} {",
       "    ${0}",
@@ -116,143 +204,247 @@
     "description": "Compile-time function"
   },
   "Type Alias": {
-    "prefix": ["type"],
-    "body": ["type ${1:Name} = ${2:Type};${0}"],
+    "prefix": [
+      "type"
+    ],
+    "body": [
+      "type ${1:Name} = ${2:Type};${0}"
+    ],
     "description": "Type alias"
   },
-
-  "Aztec Contract": {
-    "prefix": ["contract", "azteccontract"],
+  "Test Should Fail": {
+    "prefix": [
+      "testfail"
+    ],
     "body": [
-      "contract ${1:ContractName} {",
-      "    use dep::aztec::prelude::{",
-      "        AztecAddress,",
-      "        Map,",
-      "        PublicMutable,",
-      "        PrivateMutable,",
+      "#[test(should_fail_with = \"${1:message}\")]",
+      "fn ${2:test_name}() {",
+      "    ${0}",
+      "}"
+    ],
+    "description": "Test that must fail with a message"
+  },
+  "Aztec Contract": {
+    "prefix": [
+      "contract",
+      "azteccontract"
+    ],
+    "description": "Aztec contract skeleton (aztec-nr v6)",
+    "body": [
+      "use aztec::macros::aztec;",
+      "",
+      "#[aztec]",
+      "pub contract ${1:MyContract} {",
+      "    use aztec::{",
+      "        macros::{functions::{external, initializer}, storage::storage},",
+      "        protocol::address::AztecAddress,",
+      "        state_vars::{Map, PublicMutable},",
       "    };",
       "",
-      "    #[aztec(storage)]",
-      "    struct Storage {",
-      "        ${2:field}: ${3:PublicMutable<Field>},",
+      "    #[storage]",
+      "    struct Storage<Context> {",
+      "        ${2:owner}: PublicMutable<AztecAddress, Context>,",
       "    }",
       "",
-      "    #[aztec(initializer)]",
-      "    fn constructor(${4:params}) {",
-      "        ${5}",
+      "    #[external(\"public\")]",
+      "    #[initializer]",
+      "    fn constructor(${2:owner}: AztecAddress) {",
+      "        self.storage.${2:owner}.write(${2:owner});",
       "    }",
-      "",
       "    ${0}",
       "}"
-    ],
-    "description": "Aztec contract boilerplate"
+    ]
   },
   "Aztec Private Function": {
-    "prefix": ["aztecpriv", "privfn"],
+    "prefix": [
+      "privfn",
+      "aztecpriv"
+    ],
+    "description": "#[external(\"private\")] function",
     "body": [
-      "#[aztec(private)]",
+      "#[external(\"private\")]",
       "fn ${1:name}(${2:params})${3: -> ${4:ReturnType}} {",
       "    ${0}",
       "}"
-    ],
-    "description": "Aztec private function"
+    ]
   },
   "Aztec Public Function": {
-    "prefix": ["aztecpub", "pubfnaz"],
+    "prefix": [
+      "pubfnaz",
+      "aztecpub"
+    ],
+    "description": "#[external(\"public\")] function",
     "body": [
-      "#[aztec(public)]",
+      "#[external(\"public\")]",
       "fn ${1:name}(${2:params})${3: -> ${4:ReturnType}} {",
       "    ${0}",
       "}"
-    ],
-    "description": "Aztec public function"
+    ]
   },
-  "Aztec Initializer": {
-    "prefix": ["aztecinit", "constructor"],
+  "Aztec Utility Function": {
+    "prefix": [
+      "utilfn",
+      "aztecutil"
+    ],
+    "description": "#[external(\"utility\")] unconstrained function (off-chain reads)",
     "body": [
-      "#[aztec(initializer)]",
-      "fn constructor(${1:params}) {",
+      "#[external(\"utility\")]",
+      "unconstrained fn ${1:name}(${2:params}) -> ${3:ReturnType} {",
       "    ${0}",
       "}"
+    ]
+  },
+  "Aztec Initializer": {
+    "prefix": [
+      "aztecinit",
+      "constructor"
     ],
-    "description": "Aztec contract initializer/constructor"
+    "description": "Initializer (constructor)",
+    "body": [
+      "#[external(\"${1|public,private|}\")]",
+      "#[initializer]",
+      "fn constructor(${2:params}) {",
+      "    ${0}",
+      "}"
+    ]
   },
   "Aztec Internal Function": {
-    "prefix": ["aztecinternal"],
+    "prefix": [
+      "aztecinternal",
+      "internalfn"
+    ],
+    "description": "#[internal] function, callable only from inside the contract",
     "body": [
-      "#[aztec(internal)]",
-      "#[aztec(${1|private,public|})]",
+      "#[internal(\"${1|private,public|}\")]",
+      "fn ${2:name}(${3:params})${4: -> ${5:ReturnType}} {",
+      "    ${0}",
+      "}"
+    ]
+  },
+  "Aztec Only Self Function": {
+    "prefix": [
+      "azteconlyself",
+      "onlyself"
+    ],
+    "description": "External function that only this contract may call",
+    "body": [
+      "#[external(\"${1|public,private|}\")]",
+      "#[only_self]",
       "fn ${2:name}(${3:params}) {",
       "    ${0}",
       "}"
-    ],
-    "description": "Aztec internal function"
+    ]
   },
   "Aztec View Function": {
-    "prefix": ["aztecview"],
+    "prefix": [
+      "aztecview",
+      "viewfn"
+    ],
+    "description": "Read-only external function",
     "body": [
-      "#[aztec(${1|private,public|})]",
-      "#[aztec(view)]",
+      "#[external(\"${1|public,private|}\")]",
+      "#[view]",
       "fn ${2:name}(${3:params}) -> ${4:ReturnType} {",
       "    ${0}",
       "}"
-    ],
-    "description": "Aztec view function (read-only)"
+    ]
   },
   "Aztec Storage Struct": {
-    "prefix": ["aztecstorage"],
-    "body": [
-      "#[aztec(storage)]",
-      "struct Storage {",
-      "    ${1:field}: ${2:PublicMutable<${3:Field}>},${0}",
-      "}"
+    "prefix": [
+      "aztecstorage",
+      "storage"
     ],
-    "description": "Aztec storage struct"
+    "description": "#[storage] struct",
+    "body": [
+      "#[storage]",
+      "struct Storage<Context> {",
+      "    ${1:field}: ${2:PublicMutable}<${3:Field}, Context>,${0}",
+      "}"
+    ]
+  },
+  "Aztec Map Storage Field": {
+    "prefix": [
+      "aztecmap"
+    ],
+    "description": "Map storage field",
+    "body": [
+      "${1:balances}: Map<${2:AztecAddress}, ${3:PublicMutable}<${4:u128}, Context>, Context>,${0}"
+    ]
   },
   "Aztec Note Struct": {
-    "prefix": ["aztecnote"],
+    "prefix": [
+      "aztecnote",
+      "note"
+    ],
+    "description": "#[note] struct",
     "body": [
-      "#[aztec(note)]",
-      "struct ${1:NoteName} {",
+      "use aztec::{macros::notes::note, protocol::{address::AztecAddress, traits::{Deserialize, Packable, Serialize}}};",
+      "",
+      "#[derive(Deserialize, Eq, Packable, Serialize)]",
+      "#[note]",
+      "pub struct ${1:MyNote} {",
       "    ${2:owner}: AztecAddress,",
-      "    ${3:value}: Field,${0}",
+      "    ${3:value}: ${4:Field},${0}",
       "}"
-    ],
-    "description": "Aztec note struct"
-  },
-  "Aztec Prelude Import": {
-    "prefix": ["aztecimport", "useaztec"],
-    "body": [
-      "use dep::aztec::prelude::{",
-      "    AztecAddress,",
-      "    ${0}",
-      "};"
-    ],
-    "description": "Import from Aztec prelude"
-  },
-  "Aztec Storage Import": {
-    "prefix": ["aztecstorageimport"],
-    "body": [
-      "use dep::aztec::prelude::{",
-      "    Map,",
-      "    PublicMutable,",
-      "    PublicImmutable,",
-      "    PrivateMutable,",
-      "    PrivateImmutable,",
-      "    PrivateSet,",
-      "    SharedImmutable,",
-      "};"
-    ],
-    "description": "Import Aztec storage types"
+    ]
   },
   "Aztec Event": {
-    "prefix": ["aztecevent"],
+    "prefix": [
+      "aztecevent",
+      "event"
+    ],
+    "description": "#[event] struct",
     "body": [
-      "#[aztec(event)]",
-      "struct ${1:EventName} {",
+      "#[event]",
+      "struct ${1:MyEvent} {",
       "    ${2:field}: ${3:Field},${0}",
       "}"
+    ]
+  },
+  "Aztec Macros Import": {
+    "prefix": [
+      "aztecmacros",
+      "useaztecmacros"
     ],
-    "description": "Aztec event struct"
+    "description": "Import the common aztec-nr macros",
+    "body": [
+      "use aztec::macros::{",
+      "    events::event,",
+      "    functions::{external, initializer, internal, only_self, view},",
+      "    notes::note,",
+      "    storage::storage,",
+      "};${0}"
+    ]
+  },
+  "Aztec State Vars Import": {
+    "prefix": [
+      "aztecstate",
+      "aztecstorageimport"
+    ],
+    "description": "Import aztec-nr state variables",
+    "body": [
+      "use aztec::state_vars::{",
+      "    ${1:Map, PublicMutable, PublicImmutable, PrivateMutable, PrivateImmutable, PrivateSet, DelayedPublicMutable},",
+      "};${0}"
+    ]
+  },
+  "Aztec Address Import": {
+    "prefix": [
+      "aztecaddress",
+      "useaztec"
+    ],
+    "description": "Import AztecAddress",
+    "body": [
+      "use aztec::protocol::address::AztecAddress;${0}"
+    ]
+  },
+  "Aztec Msg Sender": {
+    "prefix": [
+      "msgsender"
+    ],
+    "description": "Caller of the current function",
+    "body": [
+      "self.msg_sender()${0}"
+    ]
   }
 }

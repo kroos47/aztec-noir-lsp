@@ -1,117 +1,116 @@
-# Aztec Noir — Zed Extension
+# Aztec Noir for Zed
 
-A [Zed](https://zed.dev) editor extension for [Noir](https://noir-lang.org) language support, built with the [Aztec](https://aztec.network) smart contract development workflow in mind.
+A [Zed](https://zed.dev) extension for [Noir](https://noir-lang.org), built for [Aztec](https://aztec.network) smart contract development. It works with both toolchains:
 
-> **⚠️ Not yet published.** This extension is not available on the Zed extension marketplace. See [Dev Extension Installation](#dev-extension-installation) below.
+- **`aztec-nargo`**, which the Aztec installer puts on your PATH, and
+- **`nargo`**, from a standalone Noir install (`noirup`).
+
+> **Not published yet.** Install it as a dev extension (see [Install](#install)).
+
+## Compatibility
+
+| Component | Tested version |
+|---|---|
+| Noir / `nargo` | 1.0.0 |
+| Aztec toolchain / aztec-nr | v6.2.0 (bundles Noir 1.0.0) |
+| Zed extension API | `zed_extension_api` 0.7.0 |
+| Grammar | [tsujp/tree_sitter_noir](https://github.com/tsujp/tree_sitter_noir) `dab407a` |
+
+See [docs/compatibility.md](docs/compatibility.md) for how these were checked and what to do when a new version ships.
 
 ## Features
 
-- **Syntax highlighting** — Granular coloring for Noir syntax including differentiation of modules, types (PascalCase), and functions (lowercase) in `use` statements
-- **LSP diagnostics** — Inline errors, warnings, hover info, go-to-definition, and completions via `nargo lsp`
-- **Code snippets** — Noir basics (`fn`, `struct`, `trait`, `for`, `assert`, etc.) and Aztec-specific boilerplate (`contract`, `#[aztec(private)]`, storage structs, notes, events)
-- **Smart brackets & indentation** — Auto-close, auto-indent, and bracket matching for `.nr` files
+- **Language server** through `nargo lsp` (or `aztec-nargo lsp`): diagnostics, hover, go to definition, references, rename, completions, signature help, inlay hints, code actions, semantic tokens, document symbols and **formatting**.
+- **Picks the right compiler.** In an Aztec project (a `Nargo.toml` that depends on aztec-nr) it starts `aztec-nargo`, so the compiler matches your Aztec version. In plain Noir projects it starts `nargo`. If only one is installed, it uses that one.
+- **Syntax highlighting**, bracket matching, indentation and outline for `.nr` files.
+- **Snippets** for Noir and for current aztec-nr syntax (`#[aztec]`, `#[external("private")]`, `#[storage]`, `#[note]`, `#[event]` and more). See [docs/snippets.md](docs/snippets.md).
 
 ## Prerequisites
 
-This extension assumes you have the Aztec toolchain installed. The installer sets up both `aztec` (CLI for compile, deploy, etc.) and `nargo` (compiler + LSP):
+Install one or both toolchains.
+
+**Aztec** (installs `aztec`, `aztec-nargo`, `aztec-wallet` and friends):
 
 ```bash
-bash -i <(curl -s https://install.aztec.network)
+bash -i <(curl -sL https://install.aztec.network)
+# or a specific version
+VERSION=6.2.0 bash -i <(curl -sL https://install.aztec.network)
 ```
 
-After installation, nargo is located at `~/.aztec/current/bin/nargo`. The LSP is started via `nargo lsp`.
+`aztec-nargo` ends up at `~/.aztec/current/bin/aztec-nargo`. It is a link to the `nargo` bundled with that Aztec version. Current installers (Aztec v5 and v6) add it as `aztec-nargo` and do not put a plain `nargo` on your PATH, which is why version 0.1 of this extension could not find the language server.
 
-> **Note:** If you only work on plain Noir (non-Aztec) projects, a standalone `nargo` installation is sufficient: [noir-lang.org/docs/getting_started/installation](https://noir-lang.org/docs/getting_started/installation/)
+**Plain Noir:**
 
-## Dev Extension Installation
+```bash
+curl -L https://raw.githubusercontent.com/noir-lang/noirup/main/install | bash
+noirup
+```
 
-Since this extension isn't published yet, install it as a dev extension:
+Check that your shell can see them: `which aztec-nargo nargo`.
 
-1. Clone or copy this repo locally:
-   ```bash
-   git clone https://github.com/your-username/aztec-noir-zed.git
-   ```
+## Install
 
-2. In Zed: **Cmd+Shift+P** → `zed: install dev extension`
+1. Clone this repository.
+2. In Zed, open the command palette (**Cmd+Shift+P**) and run `zed: install dev extension`.
+3. Pick the folder that contains `extension.toml`.
 
-3. Select the folder containing `extension.toml` (the root of this repo)
+After changing the extension, run `zed: rebuild dev extension`. Zed needs Rust installed through `rustup` to build dev extensions.
 
-4. Zed will build the WASM extension and load it. You should see `.nr` files get syntax highlighting immediately.
+## Configuration
 
-> **Note:** After making changes to the extension source, run **Cmd+Shift+P** → `zed: rebuild dev extension` to pick up updates.
+Everything is optional. With no settings the extension finds the binary itself.
 
-## Zed Settings
-
-Add the following to your Zed settings (`Cmd+,`):
-
-### Option A: Point directly to nargo (simplest)
-
-```json
+```jsonc
 {
   "languages": {
     "Noir": {
       "tab_size": 4,
-      "hard_tabs": false,
-      "format_on_save": "off"
+      "format_on_save": "on"
     }
   },
   "lsp": {
     "nargo": {
-      "binary": {
-        "path": "/Users/you/.aztec/current/bin/nargo",
-        "arguments": ["lsp"]
+      "settings": {
+        // "auto" (default), "aztec-nargo" or "nargo"
+        "toolchain": "auto"
       }
     }
   }
 }
 ```
 
-Replace the path with the output of `which nargo`.
+Open the folder that contains `Nargo.toml` (or the workspace root) in Zed. The language server only works from the project root.
 
-### Option B: Use the `noir-lsp` wrapper
-
-The bundled `scripts/noir-lsp.sh` wrapper finds nargo in known install locations (`~/.aztec/current/bin/`, `~/.nargo/bin/`, or PATH). Useful if nargo isn't in your editor's PATH:
-
-```json
-"lsp": {
-  "nargo": {
-    "binary": {
-      "path": "/absolute/path/to/noir-zed/scripts/noir-lsp.sh"
-    }
-  }
-}
-```
-
-Make sure the script is executable: `chmod +x scripts/noir-lsp.sh`
-
-### Option C: No settings (auto-detect)
-
-If you don't configure `lsp.nargo.binary` at all, the extension tries to find nargo in PATH automatically.
-
-`format_on_save` is off because nargo LSP doesn't support formatting yet.
+All options (binary path, arguments, environment, initialization options such as inlay hints) are in [docs/configuration.md](docs/configuration.md).
 
 ## Troubleshooting
 
-1. **No syntax highlighting** — Rebuild the dev extension (**Cmd+Shift+P** → `zed: rebuild dev extension`). If the grammar fails to build, there may be a WASM compatibility issue with the tree-sitter grammar — open an issue on this repo.
-
-2. **LSP not starting** — Verify `nargo lsp` runs in your terminal. Check that `which nargo` returns a valid path and that it matches what's in your Zed settings.
-
-3. **`LineTooLarge` errors** — This means LSP couldn't load file contents, almost always because the project failed to compile. Fix your `Nargo.toml` dependencies and run `aztec compile` (or `nargo compile`) first.
-
-4. **`Nargo.toml` dependency issues** — Make sure dependencies point to the correct `aztec-packages` monorepo tag:
+1. **"Could not find nargo or aztec-nargo"**: Zed looks at the PATH of your login shell. Run `which aztec-nargo` in a terminal. If it prints a path, either restart Zed from that terminal (`zed .`) or set `lsp.nargo.binary.path` to that path.
+2. **Wrong compiler version in an Aztec project**: set `"toolchain": "aztec-nargo"`, or point `binary.path` at `~/.aztec/current/bin/aztec-nargo`. Use `aztec-up use <version>` to switch Aztec versions; `current` follows it.
+3. **Errors about aztec-nr that compile fine with `aztec compile`**: your `nargo` is a different Noir version than the one your Aztec version bundles. Prefer `aztec-nargo` (see 2).
+4. **No highlighting**: run `zed: rebuild dev extension`, then check **Zed: Open Log** for grammar build errors.
+5. **Dependency errors in `Nargo.toml`**: for Aztec v6 the dependency is
    ```toml
    [dependencies]
-   aztec = { git = "https://github.com/AztecProtocol/aztec-packages/", tag = "v4.0.0-devnet.1-patch.1", directory = "noir-projects/aztec-nr/aztec" }
+   aztec = { git = "https://github.com/aztec-labs-eng/aztec-nr/", tag = "v6.2.0", directory = "aztec" }
    ```
+   Keep the tag equal to your `aztec --version`.
 
-> **Note:** If the grammar fails to compile for Zed's WASM target, a compatibility patch may be needed. Raise an issue if it happens so an appropriate patch can be applied. 
+More detail is in [docs/configuration.md](docs/configuration.md#troubleshooting).
+
+## Development
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). In short:
+
+```bash
+cargo test                              # unit tests for binary detection
+cargo build --target wasm32-wasip2      # build the extension
+scripts/check-queries.sh                # check .scm queries against the pinned grammar
+```
 
 ## Acknowledgements
 
-Syntax highlighting in this extension is powered by [tree_sitter_noir](https://github.com/tsujp/tree_sitter_noir) grammar by [**@tsujp**](https://github.com/tsujp). 
-This is by far the most comprehensive tree-sitter grammar available for Noir — actively developed, built directly against the Noir compiler source, and kept in sync with language changes. We are grateful for the effort that has gone into making this resource available to the community.
-
-Built for the [Aztec](https://aztec.network) and [Noir](https://noir-lang.org) ecosystems.
+Syntax highlighting uses the [tree_sitter_noir](https://github.com/tsujp/tree_sitter_noir) grammar by [@tsujp](https://github.com/tsujp), built directly against the Noir compiler source.
 
 ## License
 

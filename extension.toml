@@ -1,15 +1,17 @@
 id = "aztec-noir"
 name = "Aztec Noir"
-version = "0.1.0"
+version = "0.2.0"
 schema_version = 1
 authors = ["Kailas <kailaskr05@gmail.com>"]
-description = "Noir language support for Zed with Aztec-specific features. Provides syntax highlighting, LSP diagnostics via nargo, and useful snippets."
+description = "Noir language support for Zed, built for Aztec. Syntax highlighting, snippets and the Noir language server through nargo or aztec-nargo."
 repository = "https://github.com/kroos47/aztec-noir-lsp"
 
 [language_servers.nargo]
 name = "nargo"
 languages = ["Noir"]
 
+# tsujp/tree_sitter_noir, tracking Noir v1.0.0-beta.19 syntax (trait aliases, u128/i128 suffixes).
+# Run scripts/check-queries.sh after changing this revision.
 [grammars.noir]
 repository = "https://github.com/tsujp/tree_sitter_noir"
-rev = "d4736866d5c3638bcc856c0379153f6bf58a3ae2"
+rev = "dab407a80d69195ffa87426606198fb60a3d0c45"
