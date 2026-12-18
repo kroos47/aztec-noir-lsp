@@ -110,7 +110,7 @@ scripts/check-queries.sh                # check .scm queries against the pinned 
 
 ## Acknowledgements
 
-Syntax highlighting uses the [tree_sitter_noir](https://github.com/tsujp/tree_sitter_noir) grammar by [@tsujp](https://github.com/tsujp), built directly against the Noir compiler source. The official Zed Noir extension, [shuklaayush/zed-noir](https://github.com/shuklaayush/zed-noir), was a useful reference.
+Syntax highlighting uses the [tree_sitter_noir](https://github.com/tsujp/tree_sitter_noir) grammar by [@tsujp](https://github.com/tsujp), built directly against the Noir compiler source.
 
 ## License
 
