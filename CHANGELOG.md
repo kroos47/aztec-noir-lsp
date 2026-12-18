@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.0 (2026-12-18)
+
+### Added
+- Run buttons (`languages/noir/runnables.scm`) next to `#[test]` functions, including ones inside modules and contracts, and next to top-level `fn main`. They use the task tags `noir-test` and `noir-main`. Task templates for `nargo`, `aztec-nargo` and `aztec` are in `docs/configuration.md`.
+- Vim text objects (`languages/noir/textobjects.scm`) for functions, structs, traits, impls, modules, contracts and comments.
+- GitHub Actions CI: `cargo fmt --check`, clippy with `-D warnings`, unit tests, the wasm build, a version check between `extension.toml` and `Cargo.toml`, and `scripts/check-queries.sh`.
+
+### Changed
+- `src/lib.rs` reformatted with `cargo fmt` (no behavior change).
+
+Run buttons and CI were inspired by [DROOdotFOO/aztec-noir](https://github.com/DROOdotFOO/aztec-noir), rewritten for the tsujp grammar.
+
 ## 0.2.0 (2026-12-18)
 
 Targets Noir 1.0.0 and Aztec v6.2.0.

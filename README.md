@@ -23,6 +23,8 @@ See [docs/compatibility.md](docs/compatibility.md) for how these were checked an
 - **Language server** through `nargo lsp` (or `aztec-nargo lsp`): diagnostics, hover, go to definition, references, rename, completions, signature help, inlay hints, code actions, semantic tokens, document symbols and **formatting**.
 - **Picks the right compiler.** In an Aztec project (a `Nargo.toml` that depends on aztec-nr) it starts `aztec-nargo`, so the compiler matches your Aztec version. In plain Noir projects it starts `nargo`. If only one is installed, it uses that one.
 - **Syntax highlighting**, bracket matching, indentation and outline for `.nr` files.
+- **Run buttons** next to `#[test]` functions and `fn main`, wired to Zed tasks for `nargo test`, `aztec-nargo test` or `aztec test`. See [docs/configuration.md](docs/configuration.md#run-buttons-tests-and-main).
+- **Vim text objects**: `af`/`if` for functions, `ac`/`ic` for structs, traits, impls, modules and contracts, `gc` for comments.
 - **Snippets** for Noir and for current aztec-nr syntax (`#[aztec]`, `#[external("private")]`, `#[storage]`, `#[note]`, `#[event]` and more). See [docs/snippets.md](docs/snippets.md).
 
 ## Prerequisites
@@ -107,6 +109,8 @@ cargo test                              # unit tests for binary detection
 cargo build --target wasm32-wasip2      # build the extension
 scripts/check-queries.sh                # check .scm queries against the pinned grammar
 ```
+
+GitHub Actions runs all of these on every push and pull request (`.github/workflows/ci.yml`).
 
 ## Acknowledgements
 

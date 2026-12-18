@@ -1,6 +1,6 @@
 id = "aztec-noir"
 name = "Aztec Noir"
-version = "0.2.0"
+version = "0.3.0"
 schema_version = 1
 authors = ["Kailas <kailaskr05@gmail.com>"]
 description = "Noir language support for Zed, built for Aztec. Syntax highlighting, snippets and the Noir language server through nargo or aztec-nargo."
