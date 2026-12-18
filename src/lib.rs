@@ -160,9 +160,11 @@ fn resolve_binary(worktree: &Worktree, settings: &LspSettings) -> Result<(String
 
     let (platform, _) = zed::current_platform();
     if platform == zed::Os::Windows {
-        return Err("Noir and Aztec do not ship Windows binaries. Run Zed in WSL, or build \
+        return Err(
+            "Noir and Aztec do not ship Windows binaries. Run Zed in WSL, or build \
             nargo from source and add it to PATH."
-            .into());
+                .into(),
+        );
     }
 
     Err(INSTALL_HELP.into())
@@ -257,7 +259,9 @@ aztec = { git = "https://github.com/AztecProtocol/aztec-packages/", tag = "v4.0.
 
     #[test]
     fn detects_path_dependency_named_aztec() {
-        assert!(manifest_uses_aztec("[dependencies]\naztec = { path = \"../aztec\" }\n"));
+        assert!(manifest_uses_aztec(
+            "[dependencies]\naztec = { path = \"../aztec\" }\n"
+        ));
     }
 
     #[test]
@@ -277,9 +281,18 @@ aztec_like_name = "no"
     #[test]
     fn candidate_order_follows_toolchain() {
         assert_eq!(candidate_order(Toolchain::Auto, true), [AZTEC_NARGO, NARGO]);
-        assert_eq!(candidate_order(Toolchain::Auto, false), [NARGO, AZTEC_NARGO]);
-        assert_eq!(candidate_order(Toolchain::Nargo, true), [NARGO, AZTEC_NARGO]);
-        assert_eq!(candidate_order(Toolchain::AztecNargo, false), [AZTEC_NARGO, NARGO]);
+        assert_eq!(
+            candidate_order(Toolchain::Auto, false),
+            [NARGO, AZTEC_NARGO]
+        );
+        assert_eq!(
+            candidate_order(Toolchain::Nargo, true),
+            [NARGO, AZTEC_NARGO]
+        );
+        assert_eq!(
+            candidate_order(Toolchain::AztecNargo, false),
+            [AZTEC_NARGO, NARGO]
+        );
     }
 
     #[test]

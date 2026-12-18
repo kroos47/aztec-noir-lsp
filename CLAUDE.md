@@ -23,12 +23,15 @@ languages/noir/
   config.toml             Language name "Noir", file suffix .nr, comments, brackets
   highlights.scm          Highlight queries (node names must exist in the pinned grammar)
   brackets.scm, indents.scm, outline.scm
+  runnables.scm           Run buttons: #[test] fns (tag noir-test), top-level fn main (tag noir-main)
+  textobjects.scm         Vim text objects: @function.*, @class.*, @comment.around
 snippets/noir.json        Snippets (Noir + aztec-nr v6 syntax)
 scripts/check-queries.sh  Compiles every .scm query against the pinned grammar and parses fixtures/
 scripts/noir-lsp.sh       Optional wrapper for users whose Zed cannot see their PATH
 fixtures/plain/           Plain Noir package (nargo test passes)
 fixtures/aztec/           Aztec contract (nargo check passes against aztec-nr v6.2.0)
 docs/                     configuration.md, compatibility.md, snippets.md
+.github/workflows/ci.yml  CI: fmt, clippy (-D warnings), cargo test, wasm build, version sync, check-queries.sh
 ```
 
 `extension.wasm`, `target/` and `grammars/` are build outputs and are git-ignored.
@@ -54,7 +57,8 @@ Keep the language server id `nargo`. Users' settings are keyed on it.
 ```bash
 cargo test                                   # unit tests (run natively)
 cargo build --release --target wasm32-wasip2 # what Zed builds; needs: rustup target add wasm32-wasip2
-cargo clippy --target wasm32-wasip2
+cargo fmt --check
+cargo clippy --target wasm32-wasip2 --all-targets -- -D warnings
 scripts/check-queries.sh                     # needs tree-sitter CLI (npm i -g tree-sitter-cli) and a C compiler
 ```
 
@@ -102,6 +106,9 @@ Function kinds: `#[external("private" | "public" | "utility")]`, `#[internal("pr
 
 - **Grammar bump**: change `rev` in `extension.toml`, run `scripts/check-queries.sh`, fix any failing query, and add a fixture line for new syntax.
 - **Query edits**: only use node names that exist in the pinned grammar (`src/node-types.json` in the grammar repo). The script catches mistakes.
+- **Runnables**: in this grammar an attribute (`attribute_item`) is a sibling placed right before the `function_item`, not a child, so runnables.scm uses the `.` anchor. Extensions can't ship tasks; the matching task templates are documented in `docs/configuration.md`. Test a query change with `tree-sitter query languages/noir/runnables.scm <file>` from the grammar checkout.
+- **Text objects**: Zed documents only `@function.*`, `@class.*` and `@comment.*` captures. Don't add parameter/loop/call captures.
+- **CI must stay green**: run `cargo fmt` before committing; clippy runs with `-D warnings`.
 - **Snippet edits**: expand the snippet into `fixtures/aztec` (or a scratch package) and run `nargo check` before committing. Update `docs/snippets.md`.
 - **Lookup changes**: add a unit test in `src/lib.rs` and update `docs/configuration.md`.
 - **Releases**: bump `version` in both `extension.toml` and `Cargo.toml`, and add a `CHANGELOG.md` entry.

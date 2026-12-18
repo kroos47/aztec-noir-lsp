@@ -65,7 +65,7 @@ The server is started as `<binary> lsp`. The wrapper script adds `lsp` itself, s
 
 The option names come from `LspInitializationOptions` in `tooling/lsp/src/requests/mod.rs` of the Noir repository. Check that file when upgrading Noir.
 
-nargo's code lens buttons (compile, execute, test) were written for VS Code. If they don't show in your Zed version, use the terminal or the Zed tasks below.
+nargo's code lens buttons (compile, execute, test) were written for VS Code. In Zed, use the run buttons described below instead.
 
 ## Formatting
 
@@ -75,17 +75,54 @@ nargo's code lens buttons (compile, execute, test) were written for VS Code. If 
 { "languages": { "Noir": { "format_on_save": "on" } } }
 ```
 
-## Example: Zed tasks for Aztec
+## Run buttons (tests and main)
 
-Add to `.zed/tasks.json` in your project:
+The extension marks runnable code with a ▶ button in the gutter:
+
+- every `#[test]`, `#[test(should_fail)]` and `#[test(should_fail_with = "...")]` function, at the top level or inside a module or contract (tag `noir-test`)
+- `fn main` at the top level of a file (tag `noir-main`)
+
+Clicking the button runs a Zed task whose `tags` match. Extensions can't ship tasks, so add these to `~/.config/zed/tasks.json` (all projects) or `.zed/tasks.json` (one project). Keep the ones that fit your toolchain:
 
 ```json
 [
-  { "label": "aztec compile", "command": "aztec compile", "use_new_terminal": false },
-  { "label": "aztec test", "command": "aztec test" },
-  { "label": "nargo test", "command": "nargo test" }
+  {
+    "label": "nargo test $ZED_CUSTOM_run",
+    "command": "nargo",
+    "args": ["test", "$ZED_CUSTOM_run"],
+    "tags": ["noir-test"]
+  },
+  {
+    "label": "aztec-nargo test $ZED_CUSTOM_run",
+    "command": "aztec-nargo",
+    "args": ["test", "$ZED_CUSTOM_run"],
+    "tags": ["noir-test"]
+  },
+  {
+    "label": "aztec test $ZED_CUSTOM_run",
+    "command": "aztec",
+    "args": ["test", "$ZED_CUSTOM_run"],
+    "tags": ["noir-test"]
+  },
+  {
+    "label": "nargo execute",
+    "command": "nargo",
+    "args": ["execute"],
+    "tags": ["noir-main"]
+  },
+  {
+    "label": "aztec compile",
+    "command": "aztec",
+    "args": ["compile"]
+  }
 ]
 ```
+
+Notes:
+
+- `$ZED_CUSTOM_run` is the function name. `nargo test <name>` runs every test whose name contains it, so it also finds tests inside modules (`test::my_test`). `--exact` would only match top-level tests, because the button doesn't know the module path.
+- Aztec contract tests need the TXE oracle that `aztec test` starts. Plain `nargo test` can't run them. `aztec test` is documented as running `nargo test` with TXE; whether it forwards the test name the same way `aztec compile` forwards its arguments is not confirmed in the Aztec docs, so if it ignores the name, it runs every test.
+- When several tasks match a tag, Zed asks which one to run.
 
 ## Troubleshooting
 
