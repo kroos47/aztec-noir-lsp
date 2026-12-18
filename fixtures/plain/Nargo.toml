@@ -1,0 +1,6 @@
+[package]
+name = "plain_fixture"
+type = "bin"
+authors = [""]
+
+[dependencies]
